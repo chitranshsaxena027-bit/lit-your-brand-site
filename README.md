@@ -1,33 +1,35 @@
-# Lit Your Brand — Creator-first video editing website
+# Lit Your Brand — local redesign preview
 
-A responsive static website for Lit Your Brand, a video editing service for creators and influencers.
+A responsive static-site redesign for Lit Your Brand, using the approved Midnight Blue palette and the existing video files.
 
-## Included
-- Responsive editorial-style homepage
-- Video portfolio using the available supplied sample clips
-- Services, process, testimonial and contact sections
-- Mobile navigation
-- WhatsApp enquiry form with prefilled project details
-- Floating WhatsApp contact link
+## Preview locally
 
-## Run locally
-Open `index.html` in a browser, or run a local server in this folder:
+From the workspace root, run:
 
-```bash
-python -m http.server 8000
+```powershell
+node .\work\preview-server.js .\outputs\lit-your-brand
 ```
 
-Then visit http://localhost:8000.
+Then open <http://127.0.0.1:4173/>.
 
-## WhatsApp
-The number is configured as `916377094165` in `script.js` and in the WhatsApp links in `index.html`.
+## Project files
 
-## Deployment
-Upload the contents of this folder to a static host such as Netlify, Vercel or GitHub Pages. Keep the `assets` folder beside `index.html`.
+- `index.html` — page content, SEO and social metadata
+- `styles.css` — palette, responsive layouts and motion
+- `script.js` — intro, mobile navigation, section reveals and WhatsApp enquiry
+- `assets/` — original videos, poster graphics, favicon and social-sharing preview
 
-## Important
-- The form opens WhatsApp with a prefilled message. It does not silently send, store enquiries, accept payments or confirm bookings.
-- The included project archive contained four MP4 assets; three are used as portfolio samples and one as the testimonial. Other previously mentioned portfolio clips were not present in the accessible archive.
-- Confirm you have permission to publish all video footage and the testimonial before making the site public.
-- Test the contact flow on a phone before launch.
+The video files in `assets/` are preserved byte-for-byte. Portfolio posters are graphic loading cards, not frames from the footage. The website uses click-to-play for portfolio and testimonial clips; the existing hero clip remains unchanged.
+
+## Contact behaviour
+
+The required name, WhatsApp number and editing type are formatted into a WhatsApp message. The form does not store submissions or send a message automatically. WhatsApp number: `+91 6377094165`.
+
+## Editable details
+
+The founder biography, revision policy, software details, file-transfer limits, email address, Instagram profile and YouTube channel remain placeholders until confirmed.
+
+## Publishing
+
+This folder is a local review preview. The existing public site and GitHub Pages deployment have not been changed for this redesign. Push or deployment should happen only after owner approval of the preview.
 

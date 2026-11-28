@@ -1,37 +1,143 @@
-const WHATSAPP_NUMBER = '916377094165';
-const menuButton = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.nav');
-menuButton?.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded', String(open));
-});
-nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('open');
-  menuButton?.setAttribute('aria-expanded', 'false');
-}));
-document.getElementById('year').textContent = new Date().getFullYear();
-const form = document.getElementById('enquiryForm');
-form?.addEventListener('submit', event => {
-  event.preventDefault();
-  const data = new FormData(form);
-  const required = ['name', 'phone', 'service'];
-  if (required.some(key => !String(data.get(key) || '').trim())) {
-    document.getElementById('formStatus').textContent = 'Please complete your name, WhatsApp number and service.';
-    return;
-  }
-  const message = [
-    'Hello Lit Your Brand! I would like to discuss a video editing project.', '',
-    `Name: ${data.get('name')}`,
-    `WhatsApp: ${data.get('phone')}`,
-    `Service: ${data.get('service')}`,
-    `Platform: ${data.get('platform') || 'Not specified'}`,
-    `Niche: ${data.get('niche') || 'Not specified'}`,
-    `Monthly volume: ${data.get('volume') || 'Not specified'}`,
-    `Budget: ${data.get('budget') || 'Prefer to discuss'}`,
-    `Project details: ${data.get('notes') || 'Not provided'}`,
-    '', 'Please share your process, pricing and next steps.'
-  ].join('\n');
-  document.getElementById('formStatus').textContent = 'WhatsApp is opening. Review your enquiry there and press Send.';
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
-});
+(function () {
+  'use strict';
 
+  const whatsappNumber = '916377094165';
+  const intro = document.getElementById('cinematicIntro');
+  const skipIntro = document.getElementById('skipIntro');
+  const main = document.querySelector('main');
+  const header = document.querySelector('.site-header');
+  const heroTitle = document.getElementById('hero-title');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let introTimer = null;
+
+  function finishIntro(restoreFocus) {
+    if (!intro || !intro.classList.contains('is-active')) return;
+    window.clearTimeout(introTimer);
+    intro.classList.add('is-leaving');
+    document.body.classList.remove('intro-active');
+    if (main) main.inert = false;
+    if (header) header.inert = false;
+    intro.setAttribute('aria-hidden', 'true');
+    window.setTimeout(function () {
+      intro.classList.remove('is-active', 'is-leaving');
+      intro.hidden = true;
+      if (restoreFocus && heroTitle) heroTitle.focus({ preventScroll: true });
+    }, 460);
+  }
+
+  if (intro && !reduceMotion.matches) {
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem('lyb-intro-seen') === '1';
+    } catch (error) {
+      seen = false;
+    }
+    if (!seen) {
+      intro.hidden = false;
+      intro.setAttribute('aria-hidden', 'false');
+      intro.classList.add('is-active');
+      document.body.classList.add('intro-active');
+      if (main) main.inert = true;
+      if (header) header.inert = true;
+      try {
+        sessionStorage.setItem('lyb-intro-seen', '1');
+      } catch (error) {
+        /* The intro still completes if session storage is unavailable. */
+      }
+      introTimer = window.setTimeout(function () {
+        finishIntro(false);
+      }, 1550);
+      skipIntro?.addEventListener('click', function () {
+        finishIntro(true);
+      });
+    } else {
+      intro.hidden = true;
+    }
+  } else if (intro) {
+    intro.hidden = true;
+  }
+
+  const menuButton = document.getElementById('menuToggle');
+  const nav = document.getElementById('primaryNav');
+
+  function closeMenu() {
+    if (!menuButton || !nav) return;
+    nav.classList.remove('is-open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open navigation');
+  }
+
+  menuButton?.addEventListener('click', function () {
+    const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+    menuButton.setAttribute('aria-expanded', String(!isOpen));
+    menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+    nav?.classList.toggle('is-open', !isOpen);
+  });
+
+  nav?.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      closeMenu();
+      if (intro?.classList.contains('is-active')) finishIntro(true);
+    }
+  });
+
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    const targets = document.querySelectorAll(
+      '.section-heading, .statement-copy, .expertise-group, .audience-list, .founder-layout, .comparison-placeholder, .process-list li, .testimonial-layout, .faq-list details'
+    );
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    targets.forEach(function (target) {
+      target.classList.add('reveal');
+      observer.observe(target);
+    });
+  }
+
+  const form = document.getElementById('enquiryForm');
+  const status = document.getElementById('formStatus');
+  form?.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const phone = String(data.get('phone') || '').trim();
+    const service = String(data.get('service') || '').trim();
+    const profile = String(data.get('profile') || '').trim();
+    const project = String(data.get('project') || '').trim();
+
+    if (!name || !phone || !service) {
+      if (status) status.textContent = 'Please complete your name, WhatsApp number and editing type.';
+      return;
+    }
+
+    const message = [
+      'Hello Lit Your Brand, I would like to discuss a video editing project.',
+      '',
+      'Name: ' + name,
+      'WhatsApp: ' + phone,
+      'Editing needed: ' + service,
+      'Instagram or YouTube profile: ' + (profile || 'Not provided'),
+      'Project description: ' + (project || 'Not provided')
+    ].join('\n');
+
+    if (status) status.textContent = 'WhatsApp is opening. Review your enquiry there and press Send.';
+    window.open(
+      'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message),
+      '_blank',
+      'noopener,noreferrer'
+    );
+  });
+}());
