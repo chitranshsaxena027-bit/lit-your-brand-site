@@ -78,6 +78,42 @@
     link.addEventListener('click', closeMenu);
   });
 
+  document.querySelectorAll('.portfolio-video[data-src]').forEach(function (video) {
+    const shell = video.closest('.video-shell');
+    const launchButton = shell?.querySelector('.video-launch');
+    if (!launchButton) return;
+
+    function offerRetry() {
+      video.controls = false;
+      launchButton.hidden = false;
+      launchButton.disabled = false;
+      launchButton.setAttribute('aria-label', 'Retry playback for ' + video.getAttribute('aria-label'));
+      const label = launchButton.querySelector('.video-launch-label');
+      if (label) label.textContent = 'RETRY PLAYBACK';
+    }
+
+    launchButton.addEventListener('click', function () {
+      launchButton.disabled = true;
+      if (!video.getAttribute('src')) {
+        video.src = video.dataset.src;
+        video.load();
+      }
+      const playback = video.play();
+      if (playback && typeof playback.catch === 'function') {
+        playback.catch(offerRetry);
+      }
+    });
+
+    video.addEventListener('playing', function () {
+      video.controls = true;
+      launchButton.hidden = true;
+      launchButton.disabled = false;
+    }, { once: true });
+    video.addEventListener('error', function () {
+      offerRetry();
+    });
+  });
+
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
       closeMenu();
