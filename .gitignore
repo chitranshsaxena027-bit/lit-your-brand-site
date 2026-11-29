@@ -1,4 +1,8 @@
 .DS_Store
 Thumbs.db
 *.log
-
+.vercel/
+node_modules/
+/dist/
+capture.html
+video-qa.html

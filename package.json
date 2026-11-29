@@ -1,0 +1,8 @@
+{
+  "name": "lit-your-brand-site",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build:pages": "node scripts/build-cloudflare.mjs"
+  }
+}

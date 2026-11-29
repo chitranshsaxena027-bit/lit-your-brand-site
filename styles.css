@@ -86,6 +86,12 @@ img, video, svg { max-width: 100%; }
 .video-shell video { width: 100%; display: block; aspect-ratio: 4 / 5; object-fit: cover; background: var(--slate); }
 .portfolio-item-wide .video-shell video { aspect-ratio: 16 / 9; }
 .video-index { position: absolute; z-index: 1; top: 15px; left: 15px; color: var(--off-white); font-size: 8px; pointer-events: none; text-shadow: 0 1px 6px var(--midnight); }
+.video-launch { position: absolute; z-index: 2; inset: 0; width: 100%; display: grid; place-content: center; justify-items: center; gap: 11px; border: 0; color: var(--off-white); background: linear-gradient(0deg, rgba(16, 23, 34, .26), rgba(16, 23, 34, .06)); cursor: pointer; }
+.video-launch[hidden] { display: none; }
+.video-launch-icon { width: 58px; height: 58px; display: grid; place-items: center; padding-left: 3px; border: 1px solid rgba(245, 246, 248, .82); border-radius: 50%; background: rgba(16, 23, 34, .72); font-size: 17px; transition: transform .2s ease, background .2s ease; }
+.video-launch-label { color: var(--off-white); font-size: 8px; letter-spacing: .15em; text-shadow: 0 1px 6px var(--midnight); }
+.video-launch:hover .video-launch-icon { transform: scale(1.08); background: var(--slate); }
+.video-launch:focus-visible { outline: 2px solid var(--off-white); outline-offset: -5px; }
 .portfolio-item figcaption { padding-top: 15px; display: flex; justify-content: space-between; gap: 12px; color: var(--silver); font-size: 10px; }
 .portfolio-item figcaption span:first-child { color: var(--off-white); font-weight: 700; }
 .portfolio-note { margin: 34px 0 0; max-width: 680px; color: var(--silver); font-size: 10px; line-height: 1.8; }
