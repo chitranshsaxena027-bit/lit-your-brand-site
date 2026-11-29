@@ -4,7 +4,9 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
-const mediaBase = 'https://media.lityourbrand.in';
+// GitHub Pages serves the original MP4s separately from this Cloudflare Pages build.
+// This keeps large media out of Pages' per-file asset limit without adding a paid service.
+const mediaBase = 'https://chitranshsaxena027-bit.github.io/lit-your-brand-site';
 const topLevelFiles = ['index.html', 'styles.css', 'script.js', 'robots.txt', 'sitemap.xml'];
 
 await rm(output, { recursive: true, force: true });
@@ -53,4 +55,4 @@ if (outputFiles.some((file) => path.extname(file).toLowerCase() === '.mp4')) {
 }
 
 console.log(`Prepared Cloudflare Pages output at ${output}`);
-console.log(`External video references: ${videoReferences.length} (upload the original MP4 files to R2 at ${mediaBase}/assets/ before production deployment)`);
+console.log(`External video references: ${videoReferences.length} (served from the GitHub Pages media path at ${mediaBase}/assets/)`);
